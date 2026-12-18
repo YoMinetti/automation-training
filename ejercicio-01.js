@@ -1,1 +1,1 @@
-﻿console.log('Hola, automatización');
+﻿console.log('Versión A y B unidas');
