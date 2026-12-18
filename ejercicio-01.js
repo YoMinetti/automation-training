@@ -1,1 +1,1 @@
-﻿console.log('Version A y B unidas');
+﻿console.log('Versión A y B unidas');
