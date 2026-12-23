@@ -1,0 +1,33 @@
+{
+  "name": "playwright-intro",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "report": "playwright show-report",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:smoke": "playwright test --grep @smoke --project=chromium",
+    "test:non-smoke": "playwright test --grep-invert @smoke --project=chromium",
+    "test:dev": "playwright test tests-examples/ --project=chromium --headed --retries=0 --reporter=line",
+    "test:debug": "playwright test --project=chromium --debug",
+    "test:smoke:shard1": "npm run test:smoke -- --shard=1/2",
+    "test:smoke:shard2": "npm run test:smoke -- --shard=2/2",
+    "test:regression": "playwright test --grep @regression --project=chromium",
+    "test:visual:preview": "set ACME_MODE=preview&& playwright test --config visual/playwright.config.ts",
+    "test:visual:acme": "set ACME_MODE=baseline&& playwright test --config visual/playwright.config.ts",
+    "test:visual:v2": "set ACME_MODE=v2&& playwright test --config visual/playwright.config.ts",
+    "test:visual:local": "set ACME_LOCAL_VERSION=v1&& playwright test --config visual/local.config.ts",
+    "test:visual:local:v2": "set ACME_LOCAL_VERSION=v2&& playwright test --config visual/local.config.ts --update-snapshots=none",
+    "test:api": "playwright test --config api/playwright.config.ts",
+    "test:ui": "playwright test tests/ --project=chromium --output=test-results/ui --retries=0",
+    "test:ci": "npm run test:ui && npm run test:api"
+  },
+  "devDependencies": {
+    "@applitools/eyes-playwright": "1.56.3",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24.0.0",
+    "dotenv": "^18.0.10"
+  }
+}
