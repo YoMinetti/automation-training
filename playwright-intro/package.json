@@ -22,7 +22,9 @@
     "test:visual:local:v2": "set ACME_LOCAL_VERSION=v2&& playwright test --config visual/local.config.ts --update-snapshots=none",
     "test:api": "playwright test --config api/playwright.config.ts",
     "test:ui": "playwright test tests/ --project=chromium --output=test-results/ui --retries=0",
-    "test:ci": "npm run test:ui && npm run test:api"
+    "test:ci": "npm run test:ui && npm run test:api && npm run test:health",
+    "test:health": "playwright test --config health/playwright.config.ts",
+    "demo:health": "node health/agenda.cjs"
   },
   "devDependencies": {
     "@applitools/eyes-playwright": "1.56.3",

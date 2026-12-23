@@ -4,9 +4,11 @@ El proyecto usa Node.js 24. Ejecutá los comandos desde playwright-intro despué
 
 | Comando | Alcance |
 | --- | --- |
+| npm run test:health | [Agenda de consultas](health/README.md) con seis pruebas HTTP y SQLite |
+| npm run demo:health | Servidor local para la colección Postman |
 | npm run test:api | Cuatro casos HTTP con servidores efímeros en loopback |
 | npm run test:ui | Seis casos en tests/ con Chromium sin reintentos |
-| npm run test:ci | UI y luego API si pasa UI. En Actions son trabajos independientes |
+| npm run test:ci | UI, API y agenda en secuencia. Si falla una suite local, se detiene el comando. En Actions son trabajos independientes |
 | npm run test:smoke | Selección @smoke de TodoMVC |
 | npm run test:regression | Grupo @regression |
 | npm run test:smoke:shard1 y npm run test:smoke:shard2 | Dos particiones de smoke |

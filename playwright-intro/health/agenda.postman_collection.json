@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Agenda demo | ciclo de reserva",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3178"
+    }
+  ],
+  "item": [
+    {
+      "name": "Reservar A",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/bookings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"slot\":\"A\",\"patient\":\"DEMO-001\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Reservar A', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.include({patient:'DEMO-001',slot:'A',status:'active'});",
+              "  pm.collectionVariables.set('original', body.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar duplicado",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/bookings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"slot\":\"A\",\"patient\":\"DEMO-002\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Rechazar duplicado', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.error).to.eql('slot_taken');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verificar titular",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bookings"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Verificar titular', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.filter(r => r.status === 'active')).to.eql([{id:Number(pm.collectionVariables.get('original')),slot:'A',patient:'DEMO-001',status:'active'}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liberar A",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/bookings/{{original}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Liberar A', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.status).to.eql('cancelled');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reasignar A",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/bookings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"slot\":\"A\",\"patient\":\"DEMO-002\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Reasignar A', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.include({patient:'DEMO-002',slot:'A',status:'active'});",
+              "  pm.collectionVariables.set('replacement', body.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cerrar práctica",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/bookings/{{replacement}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Cerrar práctica', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.status).to.eql('cancelled');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

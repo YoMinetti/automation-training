@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [api, ui]
+        suite: [api, ui, health]
     defaults:
       run:
         working-directory: playwright-intro
