@@ -32,11 +32,12 @@ jobs:
       - run: npm ci
       - if: matrix.suite == 'ui'
         run: npx playwright install --with-deps chromium
-      - run: npm run test:${{ matrix.suite }}
+      - id: run_tests
+        run: npm run test:${{ matrix.suite }}
         env:
           BASE_URL: https://demo.playwright.dev
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ always() && (steps.run_tests.outcome == 'success' || steps.run_tests.outcome == 'failure') }}
         with:
           name: reporte-${{ matrix.suite }}
           path: playwright-intro/playwright-report/
